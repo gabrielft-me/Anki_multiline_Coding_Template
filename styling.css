@@ -11,36 +11,13 @@ body{margin:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-
 .editor textarea{position:absolute;inset:0;padding:14px 16px;border:0;outline:none;resize:none;background:transparent;color:transparent;caret-color:#fff;overflow:auto}
 .editor textarea::-webkit-scrollbar { width: 0; height: 0; }
   /* PRISM_CSS_END */
-/* ===== Disable horizontal scrolling + enable wrapping (editor only) ===== */
+/* ===== No horizontal scroll + wrap long lines (editor only) ===== */
 .editor textarea,
 .editor pre,
 .editor code {
-  white-space: pre-wrap !important;   /* wrap line */
-  overflow-wrap: anywhere !important; /* break long tokens */
-  word-break: break-word !important;
-}
-/* === single-line (no wrap) === */
-.editor pre[class*="language-"],
-.editor code[class*="language-"],
-.editor textarea {
-  white-space: pre !important;  /* NÃO quebra linha */
-  overflow-wrap: normal !important;
-  word-break: normal !important;
-}
-
-/* === kill horizontal scrolling (keep frame fixed) === */
-.editor textarea,
-.editor pre {
-  overflow-x: hidden !important;
-}
-
-/* === horizontal pan controlled by JS (no scrollLeft) === */
-.editor { --pan-x: 0px; }
-
-.editor pre,
-.editor textarea {
-  transform: translateX(calc(-1 * var(--pan-x)));
-  will-change: transform;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 
@@ -68,17 +45,15 @@ body{margin:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-
   .panel pre{margin:0;padding:12px 14px}
   .diff-line{background:rgba(255,255,255,.08)}
 
-/* garante que o <code> pode ficar mais largo que o editor (pra scroll funcionar) */
+/* keep code sized to the editor width (no horizontal overflow) */
 .editor code.code {
   display: block;
-  width: max-content;
-  min-width: 100%;
+  width: 100%;
 }
 
 /* opcional: impede o <pre> de “pegar” mouse/wheel; quem manda é o textarea */
 .editor pre { pointer-events: none; }
 
 
-.editor code.code { display:block; width:max-content; min-width:100%; }
+.editor code.code { display:block; width:100%; }
 .editor pre { pointer-events:none; }
-

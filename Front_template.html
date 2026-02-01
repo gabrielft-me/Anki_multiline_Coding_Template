@@ -45,17 +45,14 @@ Prism.languages.python={comment:{pattern:/(^|[^\\])#.*/,lookbehind:!0,greedy:!0}
   let raf = 0;
 
   const render = () => {
-    const st = input.scrollTop;     // só vertical
+    const st = input.scrollTop; // vertical only
 
     code.textContent = input.value;
     if (window.Prism?.highlightElement) Prism.highlightElement(code);
 
     requestAnimationFrame(() => {
       input.scrollTop = st;
-      input.scrollLeft = 0;         // trava horizontal
-
       pre.scrollTop = st;
-      pre.scrollLeft = 0;           // trava horizontal
     });
   };
 
@@ -70,48 +67,8 @@ Prism.languages.python={comment:{pattern:/(^|[^\\])#.*/,lookbehind:!0,greedy:!0}
   };
 
   input.onscroll = () => {
-    const st = input.scrollTop;
-    input.scrollLeft = 0;
-
-    pre.scrollTop = st;
-    pre.scrollLeft = 0;
+    pre.scrollTop = input.scrollTop;
   };
-
-  pre.addEventListener("scroll", () => {
-    pre.scrollLeft = 0;
-    input.scrollTop = pre.scrollTop;
-    input.scrollLeft = 0;
-  });
-
-  input.addEventListener(
-    "wheel",
-    (e) => {
-      e.preventDefault();
-      pre.scrollTop += e.deltaY;   // só vertical
-      pre.scrollLeft = 0;
-      input.scrollTop = pre.scrollTop;
-      input.scrollLeft = 0;
-    },
-    { passive: false }
-  );
-
-  const syncFromPre = () => {
-    input.scrollTop = pre.scrollTop;
-    input.scrollLeft = pre.scrollLeft;
-  };
-
-  pre.addEventListener("scroll", syncFromPre);
-
-  input.addEventListener(
-    "wheel",
-    (e) => {
-      e.preventDefault(); // stops textarea scrolling
-      pre.scrollTop += e.deltaY;
-      pre.scrollLeft += e.deltaX;
-      syncFromPre();
-    },
-    { passive: false }
-  );
 
   // ✅ Tab insere indent (em vez de trocar foco)
   input.onkeydown = (e) => {
