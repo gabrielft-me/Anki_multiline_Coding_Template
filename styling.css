@@ -2,58 +2,137 @@
   /* PRISM_CSS_START */
   https://prismjs.com/download#themes=prism-tomorrow&languages=markup+css+clike+javascript */
 code[class*=language-],pre[class*=language-]{color:#ccc;background:0 0;font-family:Consolas,Monaco,'Andale Mono','Ubuntu Mono',monospace;font-size:1em;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.5;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphensc:none}pre[class*=language-]{padding:1em;margin:.5em 0;overflow:auto}:not(pre)>code[class*=language-],pre[class*=language-]{background:#2d2d2d}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal}.token.block-comment,.token.cdata,.token.comment,.token.doctype,.token.prolog{color:#999}.token.punctuation{color:#ccc}.token.attr-name,.token.deleted,.token.namespace,.token.tag{color:#e2777a}.token.function-name{color:#6196cc}.token.boolean,.token.function,.token.number{color:#f08d49}.token.class-name,.token.constant,.token.property,.token.symbol{color:#f8c555}.token.atrule,.token.builtin,.token.important,.token.keyword,.token.selector{color:#cc99cd}.token.attr-value,.token.char,.token.regex,.token.string,.token.variable{color:#7ec699}.token.entity,.token.operator,.token.url{color:#67cdcc}.token.bold,.token.important{font-weight:700}.token.italic{font-style:italic}.token.entity{cursor:help}.token.inserted{color:green}/* Editor layout (custom) */
-body{margin:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-.editor{position:relative;width:100%;height:420px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.15);background:#1d1f21}
-.editor pre[class*="language-"],.editor code[class*="language-"],.editor textarea{font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;tab-size:4;white-space:pre}
+html,body{width:100%;max-width:none;overflow:hidden}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff}
+.q{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+  font-size:16px;
+  line-height:1.5;
+  color:#e9e9e9;
+  padding:24px;
+  margin:24px;
+  border-radius:12px;
+  background:linear-gradient(180deg,#2b2b2b 0%,#262626 100%);
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:0 4px 12px rgba(0,0,0,.18);
+}
+.panel,
+.diff,
+.panel pre,
+.panel code,
+.diff pre,
+.diff code{color:#fff !important}
+.panel code *:not(.token),
+.diff code *:not(.token){color:#fff !important}
+.panel .token.comment,.diff .token.comment{color:#999 !important}
+.panel .token.block-comment,.diff .token.block-comment{color:#999 !important}
+.panel .token.cdata,.diff .token.cdata{color:#999 !important}
+.panel .token.doctype,.diff .token.doctype{color:#999 !important}
+.panel .token.prolog,.diff .token.prolog{color:#999 !important}
+.panel .token.punctuation,.diff .token.punctuation{color:#ccc !important}
+.panel .token.attr-name,.diff .token.attr-name{color:#e2777a !important}
+.panel .token.deleted,.diff .token.deleted{color:#e2777a !important}
+.panel .token.namespace,.diff .token.namespace{color:#e2777a !important}
+.panel .token.tag,.diff .token.tag{color:#e2777a !important}
+.panel .token.function-name,.diff .token.function-name{color:#6196cc !important}
+.panel .token.boolean,.diff .token.boolean{color:#f08d49 !important}
+.panel .token.function,.diff .token.function{color:#f08d49 !important}
+.panel .token.number,.diff .token.number{color:#f08d49 !important}
+.panel .token.class-name,.diff .token.class-name{color:#f8c555 !important}
+.panel .token.constant,.diff .token.constant{color:#f8c555 !important}
+.panel .token.property,.diff .token.property{color:#f8c555 !important}
+.panel .token.symbol,.diff .token.symbol{color:#f8c555 !important}
+.panel .token.atrule,.diff .token.atrule{color:#cc99cd !important}
+.panel .token.builtin,.diff .token.builtin{color:#cc99cd !important}
+.panel .token.important,.diff .token.important{color:#cc99cd !important}
+.panel .token.keyword,.diff .token.keyword{color:#cc99cd !important}
+.panel .token.selector,.diff .token.selector{color:#cc99cd !important}
+.panel .token.attr-value,.diff .token.attr-value{color:#7ec699 !important}
+.panel .token.char,.diff .token.char{color:#7ec699 !important}
+.panel .token.regex,.diff .token.regex{color:#7ec699 !important}
+.panel .token.string,.diff .token.string{color:#7ec699 !important}
+.panel .token.variable,.diff .token.variable{color:#7ec699 !important}
+.panel .token.entity,.diff .token.entity{color:#67cdcc !important}
+.panel .token.operator,.diff .token.operator{color:#67cdcc !important}
+.panel .token.url,.diff .token.url{color:#67cdcc !important}
+.editor pre,
+.editor code{color:#fff !important}
+.editor code *:not(.token){color:#fff !important}
+.card,#qa,#content{width:100%;max-width:none}
+.editor{position:relative;width:calc(100% - 48px);height:320px;margin:24px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.15);background:#1d1f21}
+.editor,.editor *{box-sizing:border-box}
+.editor pre[class*="language-"],
+.editor code[class*="language-"],
+.editor textarea{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace !important;
+  font-size:14px !important;
+  line-height:1.45 !important;
+  tab-size:4 !important;
+  letter-spacing:0 !important;
+  font-variant-ligatures:none !important;
+  font-kerning:none !important;
+  text-rendering:optimizeSpeed;
+  white-space:pre-wrap !important;
+  overflow-wrap:anywhere !important;
+  word-break:break-word !important;
+  box-sizing:border-box;
+}
+.editor code[class*="language-"] *{font-variant-ligatures:none}
 .editor pre[class*="language-"]{margin:0;padding:14px 16px;background:transparent}
 .editor code[class*="language-"]{padding:0;margin:0;background:transparent}
-.editor pre{height:100%;overflow:auto}
-.editor textarea{position:absolute;inset:0;padding:14px 16px;border:0;outline:none;resize:none;background:transparent;color:transparent;caret-color:#fff;overflow:auto}
-.editor textarea::-webkit-scrollbar { width: 0; height: 0; }
-  /* PRISM_CSS_END */
-/* ===== No horizontal scroll + wrap long lines (editor only) ===== */
-.editor textarea,
-.editor pre,
-.editor code {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+.editor pre{height:100%;overflow:auto;overflow-x:hidden}
+.editor textarea{
+  position:absolute;
+  top:0;
+  left:0;
+  height:100%;
+  width:calc(100%);
+  max-width:none;
+  padding:14px 16px;
+  border:0;
+  outline:none;
+  resize:none;
+  background:transparent;
+  color:transparent;
+  caret-color:#fff;
+  overflow:auto;
+  overflow-x:hidden;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
 }
-
-
-  /* === Editor UI === */
-  body{margin:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-  .editor{position:relative;width:100%;height:420px;border-radius:12px;overflow:hidden;border:1px
-  solid rgba(0,0,0,.15);background:#1d1f21}
-  .editor pre[class*="language-"],.editor code[class*="language-"],.editor textarea{font:14px/1.45
-  ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;tab-
-  size:4;white-space:pre}
-  .editor pre[class*="language-"]{margin:0;padding:14px 16px;background:transparent}
-  .editor code[class*="language-"]{padding:0;margin:0;background:transparent}
-  .editor pre{height:100%;overflow:auto}
-  .editor textarea{position:absolute;inset:0;padding:14px 16px;border 0;outline:none;resize:none;background:transparent;color:transparent;caret-color:#fff;scrollbar-width: none; -ms-overflow-style: none;}
+.editor textarea::-webkit-scrollbar{width:0;height:0}
+  /* PRISM_CSS_END */
 
   /* === Back side comparison === */
- .compare{
+.compare{
   display:grid;
   grid-template-columns:1fr;
   gap:12px;
-  margin-top:12px;
+  margin:24px;
 }
   .panel{border:1px solid rgba(0,0,0,.15);border-radius:10px;overflow:hidden;background:#1d1f21}
-  .panel h4{margin:0;padding:8px 12px;font:12px/1.2 system-ui;color:#ccc;background:#222}
-  .panel pre{margin:0;padding:12px 14px}
-  .diff-line{background:rgba(255,255,255,.08)}
+.panel h4{margin:0;padding:8px 12px;font:12px/1.2 system-ui;color:#ccc;background:#222}
+.panel pre{margin:0;padding:12px 14px}
+.diff-line{background:rgba(255,255,255,.08)}
+.diff{font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.diff,
+.diff code,
+.diff code *,
+.panel pre,
+.panel code,
+.panel code *{color:#fff !important}
+.diff-line{padding:2px 4px;border-radius:4px}
+.diff-ok{background:rgba(46,160,67,.18)}
+.diff-added{background:rgba(248,81,73,.25)}
+.diff-missing{background:rgba(248,81,73,.18)}
+.diff-missing-label{color:rgba(255,255,255,.55);font:12px/1.2 system-ui;letter-spacing:.02em}
 
 /* keep code sized to the editor width (no horizontal overflow) */
-.editor code.code {
-  display: block;
-  width: 100%;
-}
+.editor code.code{display:block;width:100%}
 
 /* opcional: impede o <pre> de “pegar” mouse/wheel; quem manda é o textarea */
 .editor pre { pointer-events: none; }
 
 
-.editor code.code { display:block; width:100%; }
-.editor pre { pointer-events:none; }
+.editor code.code{display:block;width:100%}
+.editor pre{pointer-events:none;display:block;opacity:1}

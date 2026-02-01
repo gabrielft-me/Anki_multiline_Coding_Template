@@ -6,7 +6,7 @@
 
   <div class="panel">
     <h4>Your input</h4>
-    <pre class="language-javascript"><code id="yourCode" class="language-javascript"></code></pre>
+    <pre id="yourDiff" class="diff"></pre>
   </div>
 </div>
 
@@ -30,8 +30,8 @@ Prism.languages.python={comment:{pattern:/(^|[^\\])#.*/,lookbehind:!0,greedy:!0}
 
   const cardId = root.dataset.cardId;
 
-  const yourCode     = document.getElementById("yourCode");
   const expectedCode = document.getElementById("expectedCode");
+  const yourDiff     = document.getElementById("yourDiff");
 
   // ✅ Pull the answer from the FRONT (per-card key), fallback to your old session key
 	const your = sessionStorage.getItem("anki-code:current-attempt") || "";
@@ -56,11 +56,82 @@ Prism.languages.python={comment:{pattern:/(^|[^\\])#.*/,lookbehind:!0,greedy:!0}
 
   // Write as textContent so whitespace is preserved inside <pre><code>
   expectedCode.textContent = expected;
-  yourCode.textContent = your;
+  const escapeHtml = (s) =>
+    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  const toLines = (s) => s.replace(/\r/g, "").split("\n");
+  const normalizeSpaces = (s) =>
+    s
+      .replace(/\u00a0/g, " ")
+      .replace(/\s+/g, "")
+      .trim();
+  const normalizeLines = (lines) => lines.filter((l) => l.trim() !== "");
+
+  const buildLcs = (a, b) => {
+    const n = a.length;
+    const m = b.length;
+    const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) {
+      for (let j = m - 1; j >= 0; j--) {
+        dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    return dp;
+  };
+
+  const diffLines = (expectedLines, yourLines) => {
+    const a = expectedLines.map(normalizeSpaces);
+    const b = yourLines.map(normalizeSpaces);
+    const dp = buildLcs(a, b);
+    let i = 0;
+    let j = 0;
+    const ops = [];
+    while (i < expectedLines.length && j < yourLines.length) {
+      if (a[i] === b[j]) {
+        ops.push({ t: "eq", a: expectedLines[i] });
+        i++;
+        j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        ops.push({ t: "del", a: expectedLines[i] }); // missing in your input
+        i++;
+      } else {
+        ops.push({ t: "ins", b: yourLines[j] });
+        j++;
+      }
+    }
+    while (i < expectedLines.length) ops.push({ t: "del", a: expectedLines[i++] });
+    while (j < yourLines.length) ops.push({ t: "ins", b: yourLines[j++] });
+    return ops;
+  };
+
+  const highlightLine = (line) => {
+    if (window.Prism?.highlight && Prism.languages?.javascript) {
+      return Prism.highlight(line, Prism.languages.javascript, "javascript");
+    }
+    return escapeHtml(line);
+  };
+
+  const renderDiff = (expectedLines, yourLines) => {
+    const ops = diffLines(expectedLines, yourLines);
+    const sameLineCount = expectedLines.length === yourLines.length;
+    const out = [];
+    for (let k = 0; k < ops.length; k++) {
+      const op = ops[k];
+      if (op.t === "eq") {
+        out.push(`<div class="diff-line diff-ok"><code class="language-javascript">${highlightLine(op.a)}</code></div>`);
+      } else if (op.t === "ins") {
+        out.push(`<div class="diff-line diff-added"><code class="language-javascript">${highlightLine(op.b)}</code></div>`);
+      } else if (op.t === "del" && !sameLineCount) {
+        out.push(`<div class="diff-line diff-missing"><span class="diff-missing-label">missing line</span></div>`);
+      }
+    }
+    yourDiff.innerHTML = out.join("");
+  };
+
+  renderDiff(normalizeLines(toLines(expected)), normalizeLines(toLines(your)));
 
   if (window.Prism?.highlightElement) {
     Prism.highlightElement(expectedCode);
-    Prism.highlightElement(yourCode);
   }
 })();
 </script>
