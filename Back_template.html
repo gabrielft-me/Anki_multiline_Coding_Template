@@ -1,20 +1,13 @@
-<style>
-/* Prism theme (from prism.css) */
-/* PrismJS 1.30.0
-https://prismjs.com/download#themes=prism-tomorrow&languages=markup+css+clike+javascript */
-code[class*=language-],pre[class*=language-]{color:#ccc;background:0 0;font-family:Consolas,Monaco,'Andale Mono','Ubuntu Mono',monospace;font-size:1em;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.5;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:1em;margin:.5em 0;overflow:auto}:not(pre)>code[class*=language-],pre[class*=language-]{background:#2d2d2d}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal}.token.block-comment,.token.cdata,.token.comment,.token.doctype,.token.prolog{color:#999}.token.punctuation{color:#ccc}.token.attr-name,.token.deleted,.token.namespace,.token.tag{color:#e2777a}.token.function-name{color:#6196cc}.token.boolean,.token.function,.token.number{color:#f08d49}.token.class-name,.token.constant,.token.property,.token.symbol{color:#f8c555}.token.atrule,.token.builtin,.token.important,.token.keyword,.token.selector{color:#cc99cd}.token.attr-value,.token.char,.token.regex,.token.string,.token.variable{color:#7ec699}.token.entity,.token.operator,.token.url{color:#67cdcc}.token.bold,.token.important{font-weight:700}.token.italic{font-style:italic}.token.entity{cursor:help}.token.inserted{color:green}/* Editor layout (custom) */
-body{margin:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-.editor{position:relative;width:100%;height:420px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.15);background:#1d1f21}
-.editor pre[class*="language-"],.editor code[class*="language-"],.editor textarea{font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;tab-size:4;white-space:pre}
-.editor pre[class*="language-"]{margin:0;padding:14px 16px;background:transparent}
-.editor code[class*="language-"]{padding:0;margin:0;background:transparent}
-.editor pre{height:100%;overflow:auto}
-.editor textarea{position:absolute;inset:0;padding:14px 16px;border:0;outline:none;resize:none;background:transparent;color:transparent;caret-color:#fff;overflow:auto}
-</style>
+<div class="compare" data-card-id="{{UID}}">
+  <div class="panel">
+    <h4>Expected</h4>
+    <pre class="language-javascript"><code id="expectedCode" class="language-javascript">{{Back}}</code></pre>
+  </div>
 
-<div class="editor" style="margin-top:12px">
-  <pre id="pre" class="language-javascript"><code id="code" class="language-javascript"></code></pre>
-  <textarea id="input" spellcheck="false"></textarea>
+  <div class="panel">
+    <h4>Your input</h4>
+    <pre class="language-javascript"><code id="yourCode" class="language-javascript"></code></pre>
+  </div>
 </div>
 
 <script>
@@ -29,11 +22,45 @@ Prism.languages.javascript=Prism.languages.extend("clike",{"class-name":[Prism.l
 Prism.languages.python={comment:{pattern:/(^|[^\\])#.*/,lookbehind:!0,greedy:!0},"string-interpolation":{pattern:/(?:f|fr|rf)(?:("""|''')[\s\S]*?\1|("|')(?:\\.|(?!\2)[^\\\r\n])*\2)/i,greedy:!0,inside:{interpolation:{pattern:/((?:^|[^{])(?:\{\{)*)\{(?!\{)(?:[^{}]|\{(?!\{)(?:[^{}]|\{(?!\{)(?:[^{}])+\})+\})+\}/,lookbehind:!0,inside:{"format-spec":{pattern:/(:)[^:(){}]+(?=\}$)/,lookbehind:!0},"conversion-option":{pattern:/![sra](?=[:}]$)/,alias:"punctuation"},rest:null}},string:/[\s\S]+/}},"triple-quoted-string":{pattern:/(?:[rub]|br|rb)?("""|''')[\s\S]*?\1/i,greedy:!0,alias:"string"},string:{pattern:/(?:[rub]|br|rb)?("|')(?:\\.|(?!\1)[^\\\r\n])*\1/i,greedy:!0},function:{pattern:/((?:^|\s)def[ \t]+)[a-zA-Z_]\w*(?=\s*\()/g,lookbehind:!0},"class-name":{pattern:/(\bclass\s+)\w+/i,lookbehind:!0},decorator:{pattern:/(^[\t ]*)@\w+(?:\.\w+)*/m,lookbehind:!0,alias:["annotation","punctuation"],inside:{punctuation:/\./}},keyword:/\b(?:_(?=\s*:)|and|as|assert|async|await|break|case|class|continue|def|del|elif|else|except|exec|finally|for|from|global|if|import|in|is|lambda|match|nonlocal|not|or|pass|print|raise|return|try|while|with|yield)\b/,builtin:/\b(?:__import__|abs|all|any|apply|ascii|basestring|bin|bool|buffer|bytearray|bytes|callable|chr|classmethod|cmp|coerce|compile|complex|delattr|dict|dir|divmod|enumerate|eval|execfile|file|filter|float|format|frozenset|getattr|globals|hasattr|hash|help|hex|id|input|int|intern|isinstance|issubclass|iter|len|list|locals|long|map|max|memoryview|min|next|object|oct|open|ord|pow|property|range|raw_input|reduce|reload|repr|reversed|round|set|setattr|slice|sorted|staticmethod|str|sum|super|tuple|type|unichr|unicode|vars|xrange|zip)\b/,boolean:/\b(?:False|None|True)\b/,number:/\b0(?:b(?:_?[01])+|o(?:_?[0-7])+|x(?:_?[a-f0-9])+)\b|(?:\b\d+(?:_\d+)*(?:\.(?:\d+(?:_\d+)*)?)?|\B\.\d+(?:_\d+)*)(?:e[+-]?\d+(?:_\d+)*)?j?(?!\w)/i,operator:/[-+%=]=?|!=|:=|\*\*?=?|\/\/?=?|<[<=>]?|>[=>]?|[&|^~]/,punctuation:/[{}[\];(),.:]/},Prism.languages.python["string-interpolation"].inside.interpolation.inside.rest=Prism.languages.python,Prism.languages.py=Prism.languages.python;
 </script>
 
+
 <script>
-/* Editor logic */
-  const i=document.getElementById("input"),c=document.getElementById("code"),p=document.getElementById("pre");
-  function r(){c.textContent=i.value;Prism.highlightElement(c)}
-  i.addEventListener("input",r);
-  i.addEventListener("scroll",()=>{p.scrollTop=i.scrollTop;p.scrollLeft=i.scrollLeft});
-  r();
+(() => {
+  const root = document.querySelector(".compare");
+  if (!root) return;
+
+  const cardId = root.dataset.cardId;
+
+  const yourCode     = document.getElementById("yourCode");
+  const expectedCode = document.getElementById("expectedCode");
+
+  // ✅ Pull the answer from the FRONT (per-card key), fallback to your old session key
+	const your = sessionStorage.getItem("anki-code:current-attempt") || "";
+
+  const decodeHtml = (s) => {
+    const t = document.createElement("textarea");
+    t.innerHTML = s;
+    return t.value;
+  };
+
+  let html = expectedCode.innerHTML || "";
+
+  // Preserve line breaks + leading spaces
+  html = html
+    .replace(/\r/g, "")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(div|p|li|tr|h[1-6])>\s*/gi, "\n")
+    .replace(/<(div|p|li|tr|h[1-6])[^>]*>/gi, "")
+    .replace(/&nbsp;/gi, "\u00a0"); // keep indentation that was stored as nbsp
+
+  const expected = decodeHtml(html).replace(/\u00a0/g, " ");
+
+  // Write as textContent so whitespace is preserved inside <pre><code>
+  expectedCode.textContent = expected;
+  yourCode.textContent = your;
+
+  if (window.Prism?.highlightElement) {
+    Prism.highlightElement(expectedCode);
+    Prism.highlightElement(yourCode);
+  }
+})();
 </script>
